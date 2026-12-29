@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/RolandK.Formats.Gpx.Tests/RolandK.Formats.Gpx.Tests.csproj" />
+  <Project Path="src/RolandK.Formats.Gpx/RolandK.Formats.Gpx.csproj" />
+</Solution>

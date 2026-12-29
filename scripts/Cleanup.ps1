@@ -1,5 +1,5 @@
 # Cleanup solution
-dotnet clean "../RolandK.Formats.Gpx.sln"
+dotnet clean "../RolandK.Formats.Gpx.slnx"
 
 # Delete all bin and obj directories
 $directories = Get-ChildItem "../" -include bin,obj -Recurse
