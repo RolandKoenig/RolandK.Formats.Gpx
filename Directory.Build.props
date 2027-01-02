@@ -31,6 +31,7 @@
 
     <!-- Commn configuration-->
     <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <LangVersion>10.0</LangVersion>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
