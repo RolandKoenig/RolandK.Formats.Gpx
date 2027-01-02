@@ -134,15 +134,25 @@ public class GpxFile
         await Task.Run(() => GetSerializer(GpxVersion.V1_1).Serialize(textWriter, fileToSave));
     }
 
+    /// <summary>
+    /// Writes the given <see cref="GpxFile"/> to the given stream.
+    /// </summary>
+    /// <param name="gpxFile">The file to write.</param>
+    /// <param name="stream">The stream to write to. It stays open, the caller is responsible for disposing it.</param>
     public static void Save(GpxFile gpxFile, Stream stream)
     {
-        using var streamWriter = new StreamWriter(stream);
+        using var streamWriter = new StreamWriter(stream, leaveOpen: true);
         Save(gpxFile, streamWriter);
     }
 
+    /// <summary>
+    /// Writes the given <see cref="GpxFile"/> to the given stream.
+    /// </summary>
+    /// <param name="gpxFile">The file to write.</param>
+    /// <param name="stream">The stream to write to. It stays open, the caller is responsible for disposing it.</param>
     public static async Task SaveAsync(GpxFile gpxFile, Stream stream)
     {
-        using var streamWriter = new StreamWriter(stream);
+        using var streamWriter = new StreamWriter(stream, leaveOpen: true);
         await SaveAsync(gpxFile, streamWriter);
     }
 
@@ -295,16 +305,32 @@ public class GpxFile
         }
     }
 
+    /// <summary>
+    /// Loads a <see cref="GpxFile"/> from the given stream.
+    /// </summary>
+    /// <param name="stream">The stream to read from. It stays open, the caller is responsible for disposing it.</param>
+    /// <param name="method">The method used for deserialization.</param>
+    /// <remarks>
+    /// The position of the stream after loading is undefined, because data is read ahead into an internal buffer.
+    /// </remarks>
     public static GpxFile Load(Stream stream, GpxFileDeserializationMethod method = GpxFileDeserializationMethod.Compatibility)
     {
-        using var streamReader = new StreamReader(stream);
+        using var streamReader = new StreamReader(stream, leaveOpen: true);
 
         return Load(streamReader, method);
     }
 
+    /// <summary>
+    /// Loads a <see cref="GpxFile"/> from the given stream.
+    /// </summary>
+    /// <param name="stream">The stream to read from. It stays open, the caller is responsible for disposing it.</param>
+    /// <param name="method">The method used for deserialization.</param>
+    /// <remarks>
+    /// The position of the stream after loading is undefined, because data is read ahead into an internal buffer.
+    /// </remarks>
     public static async Task<GpxFile> LoadAsync(Stream stream, GpxFileDeserializationMethod method = GpxFileDeserializationMethod.Compatibility)
     {
-        using var streamReader = new StreamReader(stream);
+        using var streamReader = new StreamReader(stream, leaveOpen: true);
 
         return await LoadAsync(streamReader, method);
     }

@@ -30,4 +30,4 @@ The compiler does not report affected calls, so this has to be mentioned in the 
    - Load of invalid content: throws, stream is still open
    - Save to a file path: file is closed afterwards and can be loaded again
 3. `README.md`: add a short sample for saving to a stream, stating that the caller disposes it
-5. Run build and all tests in Release configuration
+4. Run build and all tests in Release configuration
