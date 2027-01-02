@@ -36,6 +36,13 @@ Save a previously loaded / created / modified file
 await GpxFile.SaveAsync(gpxFile, "MyFile.gpx");
 ```
 
+You can also save to a stream. GpxFile does not close the given stream, the caller has to dispose it.
+The same applies to loading from a stream.
+```csharp
+await using var stream = File.Create("MyFile.gpx");
+await GpxFile.SaveAsync(gpxFile, stream);
+```
+
 ### Add custom xml extension 
 Your have to define your own xml extension types and give them a namespace
 ```csharp
